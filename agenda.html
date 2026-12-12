@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Agenda — Barbearia do Delegado</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0b0b0c;color:#f3efe4;margin:0;padding:22px}
+main{max-width:1080px;margin:auto}
+h1{margin-bottom:4px}.note{color:#9c978c;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:#141416;border:1px solid #2a2a2e;border-radius:18px;padding:18px}
+.card h2{margin:0 0 6px}.status{display:inline-block;padding:5px 12px;border-radius:999px;font-weight:800;font-size:.85rem}
+.livre{background:#123d22;color:#7ee2a0}.ocupado{background:#4a1717;color:#ff9a9a}.almoco{background:#4a3a10;color:#eecd6b}.folga{background:#2a2a2e;color:#9c978c}
+label{display:block;margin:12px 0 5px;font-weight:600;font-size:.92rem}
+input,select{width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid #3d3d42;background:#0b0b0c;color:#f3efe4}
+button{padding:12px 16px;border:0;border-radius:999px;background:#c9a227;color:#171104;font-weight:800;cursor:pointer;margin:8px 6px 0 0}
+button.ghost{background:transparent;color:#f3efe4;border:1px solid #3d3d42}
+button.green{background:#25d366;color:#04150a}
+.fila{margin-top:14px;border-top:1px solid #2a2a2e;padding-top:10px}
+.fila div{padding:8px 0;border-bottom:1px solid #222}
+.small{color:#9c978c;font-size:.88rem}
+form.card{max-width:560px}
+</style>
+</head>
+<body>
+<main>
+<h1>💈 Agenda da Barbearia do Delegado</h1>
+<p class="note"><b>Protótipo para demonstração:</b> a fila fica salva neste aparelho. Na versão final, a fila é compartilhada entre todos os celulares e o aviso no WhatsApp pode ser automático.</p>
+
+<div class="grid" id="barbeiros"></div>
+
+<form class="card" id="form-cliente">
+<h2>Entrar na fila</h2>
+<label>Seu nome</label><input id="c-nome" required placeholder="Ex: Carlos">
+<label>Seu WhatsApp</label><input id="c-fone" required inputmode="tel" placeholder="(93) 99999-9999">
+<label>Barbeiro</label><select id="c-barbeiro"></select>
+<label>Serviço</label>
+<select id="c-servico"><option>Corte</option><option>Combo Delegado</option><option>Barba</option><option>Pigmentação</option><option>Corte Infantil</option><option>Limpeza de Pele</option></select>
+<button class="green" type="submit">Entrar na fila</button>
+<p id="msg"></p>
+</form>
+<p class="note"><a href="./" style="color:#eecd6b">← Voltar pro site</a> · <a href="admin.html" style="color:#eecd6b">Painel de preços e fotos</a></p>
+</main>
+<script>
+const PADRAO=[
+ {id:'delegado',nome:'O Delegado',status:'livre',entrada:'09:00',almocoInicio:'12:00',almocoFim:'13:00',saida:'20:00'},
+ {id:'rafa',nome:'Rafa Navalha',status:'livre',entrada:'09:00',almocoInicio:'12:30',almocoFim:'13:30',saida:'19:00'},
+ {id:'diego',nome:'Diego Régua',status:'livre',entrada:'10:00',almocoInicio:'13:00',almocoFim:'14:00',saida:'20:00'}
+];
+let estado=JSON.parse(localStorage.getItem('delegado-agenda')||'null')||{barbeiros:PADRAO,fila:[]};
+const $=id=>document.getElementById(id);
+function salvar(){localStorage.setItem('delegado-agenda',JSON.stringify(estado));render();}
+function rotulo(s){return{livre:'🟢 Livre',ocupado:'🔴 Atendendo',almoco:'🟡 Almoço',folga:'⚪ Folga'}[s]||s;}
+function render(){
+  $('c-barbeiro').innerHTML=estado.barbeiros.map(b=>`<option value="${b.id}">${b.nome}</option>`).join('');
+  $('barbeiros').innerHTML=estado.barbeiros.map(b=>{
+    const fila=estado.fila.filter(c=>c.barbeiro===b.id);
+    const atual=fila.find(c=>c.estado==='atendendo');
+    const chamado=fila.find(c=>c.estado==='chamado');
+    const espera=fila.filter(c=>c.estado==='esperando');
+    return `<section class="card">
+      <h2>${b.nome}</h2>
+      <span class="status ${b.status}">${rotulo(b.status)}</span>
+      <p class="small">Expediente ${b.entrada}–${b.saida} · Almoço ${b.almocoInicio}–${b.almocoFim}</p>
+      <label>Status</label>
+      <select onchange="mudarStatus('${b.id}',this.value)">
+        ${['livre','ocupado','almoco','folga'].map(s=>`<option value="${s}" ${b.status===s?'selected':''}>${rotulo(s)}</option>`).join('')}
+      </select>
+      <div>
+        <button class="green" onclick="chamarProximo('${b.id}')">Chamar próximo</button>
+        <button onclick="chegou('${b.id}')">Cliente chegou</button>
+        <button class="ghost" onclick="terminou('${b.id}')">Terminei, tô livre</button>
+        <button class="ghost" onclick="naoVeio('${b.id}')">Não veio, passar</button>
+      </div>
+      <div class="fila">
+        ${atual?`<div>✂️ <b>Atendendo:</b> ${atual.nome} — ${atual.servico}</div>`:''}
+        ${chamado?`<div>📣 <b>Chamado:</b> ${chamado.nome} — tolerância de 10 min</div>`:''}
+        ${espera.length?espera.map((c,i)=>`<div>${i+1}º ${c.nome} — ${c.servico}</div>`).join(''):'<div class="small">Ninguém esperando.</div>'}
+      </div>
+    </section>`;
+  }).join('');
+}
+window.mudarStatus=(id,s)=>{estado.barbeiros.find(b=>b.id===id).status=s;salvar();};
+window.chamarProximo=id=>{
+  const b=estado.barbeiros.find(x=>x.id===id);
+  const proximo=estado.fila.find(c=>c.barbeiro===id&&c.estado==='esperando');
+  if(!proximo){alert('Não tem ninguém na fila do '+b.nome);return;}
+  proximo.estado='chamado';proximo.chamadoEm=Date.now();b.status='ocupado';salvar();
+  const fone=proximo.fone.replace(/\D/g,'');
+  const numero=fone.startsWith('55')?fone:'55'+fone;
+  const texto=encodeURIComponent(`Olá, ${proximo.nome}! Chegou sua vez na Barbearia do Delegado com ${b.nome}. Você tem 10 minutos pra chegar, senão chamamos o próximo e será preciso remarcar.`);
+  window.open(`https://wa.me/${numero}?text=${texto}`,'_blank');
+};
+window.chegou=id=>{
+  const c=estado.fila.find(x=>x.barbeiro===id&&x.estado==='chamado');
+  if(c)c.estado='atendendo';
+  estado.barbeiros.find(b=>b.id===id).status='ocupado';salvar();
+};
+window.terminou=id=>{
+  estado.fila=estado.fila.filter(c=>!(c.barbeiro===id&&c.estado==='atendendo'));
+  estado.barbeiros.find(b=>b.id===id).status='livre';salvar();
+};
+window.naoVeio=id=>{
+  estado.fila=estado.fila.filter(c=>!(c.barbeiro===id&&c.estado==='chamado'));
+  estado.barbeiros.find(b=>b.id===id).status='livre';salvar();
+};
+$('form-cliente').addEventListener('submit',e=>{
+  e.preventDefault();
+  estado.fila.push({nome:$('c-nome').value.trim(),fone:$('c-fone').value.trim(),
+    barbeiro:$('c-barbeiro').value,servico:$('c-servico').value,estado:'esperando',criadoEm:Date.now()});
+  salvar();e.target.reset();
+  $('msg').textContent='✅ Você entrou na fila. Quando chegar sua vez, avisamos no seu WhatsApp.';
+});
+render();
+</script>
+</body>
+</html>
