@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel — Barbearia do Delegado</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0b0b0c;color:#f3efe4;margin:0;padding:24px}
+main{max-width:720px;margin:auto}
+h1{font-size:1.6rem} h2{margin-top:32px;color:#eecd6b}
+label{display:block;margin:14px 0 6px;font-weight:600}
+input,textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #3d3d42;background:#141416;color:#f3efe4;font-size:1rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+button{margin-top:26px;width:100%;padding:16px;border:0;border-radius:999px;background:#c9a227;color:#171104;font-weight:800;font-size:1.05rem;cursor:pointer}
+button:disabled{opacity:.55}
+.note{color:#9c978c;line-height:1.55}
+#status{margin-top:16px;font-weight:700}
+img.prev{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-top:8px;background:#141416}
+.check{display:flex;gap:10px;align-items:center;margin-top:18px}
+.check input{width:auto}
+</style>
+</head>
+<body>
+<main>
+<h1>✂️ Painel da Barbearia do Delegado</h1>
+<p class="note">Mude preços, promoção e fotos aqui e aperte <b>Salvar no site</b>. A mudança aparece no site em cerca de 1 minuto.</p>
+
+<label for="token">Sua chave de administrador</label>
+<input id="token" type="password" autocomplete="off" placeholder="Cole sua chave aqui">
+<p class="note">A chave fica salva só neste aparelho. Não compartilhe com ninguém: quem tem a chave pode alterar o site.</p>
+
+<h2>Preços (R$)</h2>
+<div class="grid">
+<div><label>Corte</label><input id="p-corte" type="number" min="0" step="1"></div>
+<div><label>Combo Delegado</label><input id="p-combo" type="number" min="0" step="1"></div>
+<div><label>Barba</label><input id="p-barba" type="number" min="0" step="1"></div>
+<div><label>Pigmentação</label><input id="p-pigmentacao" type="number" min="0" step="1"></div>
+<div><label>Corte Infantil</label><input id="p-infantil" type="number" min="0" step="1"></div>
+<div><label>Limpeza de Pele</label><input id="p-limpeza" type="number" min="0" step="1"></div>
+</div>
+
+<h2>Promoção / desconto</h2>
+<label class="check"><input id="promo-ativa" type="checkbox"> Mostrar promoção no site</label>
+<label>Nome da promoção</label><input id="promo-titulo" type="text">
+<div class="grid">
+<div><label>Preço da promoção (R$)</label><input id="promo-preco" type="number" min="0" step="1"></div>
+<div><label>Preço antigo riscado (R$)</label><input id="promo-antigo" type="number" min="0" step="1"></div>
+</div>
+
+<h2>Fotos (cole o link da foto)</h2>
+<p class="note">Use o link direto de uma foto já publicada na internet, por exemplo do Instagram ou de um álbum. Trocar o link troca a foto no site.</p>
+<div id="fotos"></div>
+
+<button id="salvar">Salvar no site</button>
+<p id="status"></p>
+<p class="note"><a href="./" style="color:#eecd6b">← Ver o site</a></p>
+</main>
+<script>
+const OWNER='IannPereira', REPO='barbearia-do-delegado', PATH='dados.json';
+const FOTOS=[['capa','Foto principal (topo)'],['experiencia1','Foto experiência 1'],['experiencia2','Foto experiência 2'],['galeria1','Galeria 1 — Degradê'],['galeria2','Galeria 2 — Barba'],['galeria3','Galeria 3 — Social'],['galeria4','Galeria 4 — Ambiente']];
+const $=id=>document.getElementById(id);
+const fotosDiv=$('fotos');
+FOTOS.forEach(([k,label])=>{
+  const wrap=document.createElement('div');
+  wrap.innerHTML=`<label>${label}</label><input id="f-${k}" type="url"><img class="prev" id="prev-${k}" alt="">`;
+  fotosDiv.appendChild(wrap);
+  wrap.querySelector('input').addEventListener('input',e=>{$('prev-'+k).src=e.target.value;});
+});
+$('token').value=localStorage.getItem('delegado-token')||'';
+async function carregar(){
+  try{
+    const r=await fetch('dados.json?v='+Date.now());
+    const d=await r.json();
+    Object.keys(d.precos).forEach(k=>{$('p-'+k).value=d.precos[k];});
+    $('promo-ativa').checked=!!d.promocao.ativa;
+    $('promo-titulo').value=d.promocao.titulo;
+    $('promo-preco').value=d.promocao.preco;
+    $('promo-antigo').value=d.promocao.precoAntigo||'';
+    FOTOS.forEach(([k])=>{$('f-'+k).value=d.fotos[k]||'';$('prev-'+k).src=d.fotos[k]||'';});
+  }catch(e){$('status').textContent='Não consegui carregar os dados atuais.';}
+}
+function coletar(){
+  const precos={};
+  ['corte','combo','barba','pigmentacao','infantil','limpeza'].forEach(k=>precos[k]=Number($('p-'+k).value)||0);
+  const fotos={};
+  FOTOS.forEach(([k])=>fotos[k]=$('f-'+k).value.trim());
+  return {precos,
+    promocao:{ativa:$('promo-ativa').checked,titulo:$('promo-titulo').value.trim()||'Promoção',
+      preco:Number($('promo-preco').value)||0,precoAntigo:Number($('promo-antigo').value)||0},
+    fotos};
+}
+$('salvar').addEventListener('click',async()=>{
+  const token=$('token').value.trim();
+  if(!token){$('status').textContent='Cole sua chave de administrador primeiro.';return;}
+  localStorage.setItem('delegado-token',token);
+  const btn=$('salvar');btn.disabled=true;$('status').textContent='Salvando…';
+  const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'};
+  try{
+    const atual=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}?ref=main`,{headers});
+    if(!atual.ok)throw new Error('chave recusada ('+atual.status+')');
+    const meta=await atual.json();
+    const conteudo=JSON.stringify(coletar(),null,2)+'\n';
+    const b64=btoa(unescape(encodeURIComponent(conteudo)));
+    const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`,{
+      method:'PUT',headers,
+      body:JSON.stringify({message:'Atualização pelo painel da barbearia',content:b64,sha:meta.sha,branch:'main'})
+    });
+    if(!r.ok)throw new Error('não salvou ('+r.status+')');
+    $('status').textContent='✅ Salvo! O site atualiza em cerca de 1 minuto.';
+  }catch(e){
+    $('status').textContent='❌ '+e.message+'. Confira a chave e tente de novo.';
+  }finally{btn.disabled=false;}
+});
+carregar();
+</script>
+</body>
+</html>

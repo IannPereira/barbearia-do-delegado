@@ -194,19 +194,19 @@ footer{border-top:1px solid var(--line);text-align:center;padding:44px 20px;colo
   <h2 class="sec-title reveal">Serviços &amp; <span class="gold">Preços</span></h2>
   <p class="sec-sub reveal">Clica no serviço e ele já entra montado no formulário de agendamento. Preço combinado antes de sentar na cadeira.</p>
   <div class="svc reveal">
-    <div class="svc-row" onclick="pick(35)"><span class="idx">01</span><div><h3>Corte Social / Degradê</h3><p>Tesoura ou máquina, acabamento na navalha, lavagem e finalização.</p></div><div class="meta"><div class="price">R$ 35</div><div class="time">⏱ 40 min</div></div><span class="go">→</span></div>
-    <div class="svc-row pop" onclick="pick(60)"><span class="idx">02</span><div><h3>Combo Delegado <span class="popflag">★ Mais pedido</span></h3><p>Corte completo + barba desenhada + toalha quente + sobrancelha + bebida cortesia.</p></div><div class="meta"><div class="price">R$ 60</div><div class="time">⏱ 1h15 · economiza R$ 15</div></div><span class="go">→</span></div>
-    <div class="svc-row" onclick="pick(30)"><span class="idx">03</span><div><h3>Barba Terapia</h3><p>Navalha, toalha quente, desenho respeitando teu rosto, óleo e balm premium.</p></div><div class="meta"><div class="price">R$ 30</div><div class="time">⏱ 35 min</div></div><span class="go">→</span></div>
-    <div class="svc-row" onclick="pick(45)"><span class="idx">04</span><div><h3>Pigmentação / Platinado</h3><p>Cobertura natural sem mancha, com teste de mecha incluso.</p></div><div class="meta"><div class="price">R$ 45</div><div class="time">⏱ 50 min</div></div><span class="go">→</span></div>
-    <div class="svc-row" onclick="pick(25)"><span class="idx">05</span><div><h3>Corte Infantil</h3><p>Até 12 anos. Paciência, cadeira especial e primeiro corte como lembrança.</p></div><div class="meta"><div class="price">R$ 25</div><div class="time">⏱ 30 min</div></div><span class="go">→</span></div>
-    <div class="svc-row" onclick="pick(40)"><span class="idx">06</span><div><h3>Limpeza de Pele Express</h3><p>Extração leve + hidratação. A companheira perfeita pós-barba.</p></div><div class="meta"><div class="price">R$ 40</div><div class="time">⏱ 30 min</div></div><span class="go">→</span></div>
+    <div class="svc-row" onclick="pick('corte')"><span class="idx">01</span><div><h3>Corte Social / Degradê</h3><p>Tesoura ou máquina, acabamento na navalha, lavagem e finalização.</p></div><div class="meta"><div class="price" data-preco="corte">R$ 35</div><div class="time">⏱ 40 min</div></div><span class="go">→</span></div>
+    <div class="svc-row pop" onclick="pick('combo')"><span class="idx">02</span><div><h3>Combo Delegado <span class="popflag">★ Mais pedido</span></h3><p>Corte completo + barba desenhada + toalha quente + sobrancelha + bebida cortesia.</p></div><div class="meta"><div class="price" data-preco="combo">R$ 60</div><div class="time">⏱ 1h15 · economiza R$ 15</div></div><span class="go">→</span></div>
+    <div class="svc-row" onclick="pick('barba')"><span class="idx">03</span><div><h3>Barba Terapia</h3><p>Navalha, toalha quente, desenho respeitando teu rosto, óleo e balm premium.</p></div><div class="meta"><div class="price" data-preco="barba">R$ 30</div><div class="time">⏱ 35 min</div></div><span class="go">→</span></div>
+    <div class="svc-row" onclick="pick('pigmentacao')"><span class="idx">04</span><div><h3>Pigmentação / Platinado</h3><p>Cobertura natural sem mancha, com teste de mecha incluso.</p></div><div class="meta"><div class="price" data-preco="pigmentacao">R$ 45</div><div class="time">⏱ 50 min</div></div><span class="go">→</span></div>
+    <div class="svc-row" onclick="pick('infantil')"><span class="idx">05</span><div><h3>Corte Infantil</h3><p>Até 12 anos. Paciência, cadeira especial e primeiro corte como lembrança.</p></div><div class="meta"><div class="price" data-preco="infantil">R$ 25</div><div class="time">⏱ 30 min</div></div><span class="go">→</span></div>
+    <div class="svc-row" onclick="pick('limpeza')"><span class="idx">06</span><div><h3>Limpeza de Pele Express</h3><p>Extração leve + hidratação. A companheira perfeita pós-barba.</p></div><div class="meta"><div class="price" data-preco="limpeza">R$ 40</div><div class="time">⏱ 30 min</div></div><span class="go">→</span></div>
   </div>
 </section>
 
 <!-- EXPERIÊNCIA -->
 <section id="experiencia" style="padding-top:0">
   <div class="split">
-    <div class="photo reveal"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1200&auto=format&fit=crop" alt="Barba feita na navalha" style="width:100%;height:100%;min-height:420px;object-fit:cover;display:block"><div class="cap">Ritual da toalha quente — assinatura da casa</div></div>
+    <div class="photo reveal"><img id="foto-experiencia1" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1200&auto=format&fit=crop" alt="Barba feita na navalha" style="width:100%;height:100%;min-height:420px;object-fit:cover;display:block"><div class="cap">Ritual da toalha quente — assinatura da casa</div></div>
     <div class="reveal">
       <p class="kicker" style="text-align:left">— A experiência —</p>
       <h2>Não é só um corte.<br>É um <span class="gold">ritual</span>.</h2>
@@ -233,21 +233,21 @@ footer{border-top:1px solid var(--line);text-align:center;padding:44px 20px;colo
       </ul>
       <a class="btn ghost" href="#galeria">Ver estilos saindo daqui</a>
     </div>
-    <div class="photo reveal"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=1200&auto=format&fit=crop" alt="Corte profissional na barbearia" style="width:100%;height:100%;min-height:420px;object-fit:cover;display:block"><div class="cap">Kit profissional — nada de gambiarra</div></div>
+    <div class="photo reveal"><img id="foto-experiencia2" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=1200&auto=format&fit=crop" alt="Corte profissional na barbearia" style="width:100%;height:100%;min-height:420px;object-fit:cover;display:block"><div class="cap">Kit profissional — nada de gambiarra</div></div>
   </div>
 </section>
 
 <!-- COMBO FIM DE ANO -->
-<section id="combo" style="padding-top:0">
+<section id="combo" data-promo-section style="padding-top:0">
   <div class="combo reveal">
     
     <div class="combo-in">
       <span class="eyebrow">🎄 Especial fim de ano · até 31/12</span>
-      <h2 class="display" style="font-size:clamp(2rem,4.5vw,3.2rem)">Combo Fim de Ano</h2>
+      <h2 class="display" style="font-size:clamp(2rem,4.5vw,3.2rem)" id="promo-titulo">Combo Fim de Ano</h2>
       <p style="color:#d8d2c2">Corte + barba + sobrancelha alinhada pra entrar no ano novo no visual que tu merece.</p>
-      <div class="price">R$ 55 <s>R$ 75</s></div>
+      <div class="price" id="promo-preco">R$ 55 <s>R$ 75</s></div>
       <p style="color:var(--muted);margin-bottom:22px">Vagas limitadas por horário · não acumulativo</p>
-      <button class="btn green" onclick="pick(55)">Garantir meu horário 🎄</button>
+      <button class="btn green" onclick="pick('promocao')">Garantir meu horário 🎄</button>
     </div>
   </div>
 </section>
@@ -268,7 +268,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:44px 20px;colo
       <div class="fgrid">
         <div><label>Seu nome *</label><input id="f_name" required placeholder="Ex: Carlos Menezes"></div>
         <div><label>WhatsApp *</label><input id="f_phone" required placeholder="(11) 99999-0000"></div>
-        <div><label>Serviço</label><select id="f_service" onchange="updateTotal()"><option value="35">Corte — R$ 35</option><option value="60" selected>Combo Delegado — R$ 60</option><option value="30">Barba — R$ 30</option><option value="45">Pigmentação — R$ 45</option><option value="25">Corte Infantil — R$ 25</option><option value="40">Limpeza de Pele — R$ 40</option><option value="55">🎄 Combo Fim de Ano — R$ 55</option></select></div>
+        <div><label>Serviço</label><select id="f_service" onchange="updateTotal()"><option value="35" data-servico="corte" data-nome="Corte">Corte — R$ 35</option><option value="60" selected data-servico="combo" data-nome="Combo Delegado">Combo Delegado — R$ 60</option><option value="30" data-servico="barba" data-nome="Barba">Barba — R$ 30</option><option value="45" data-servico="pigmentacao" data-nome="Pigmentação">Pigmentação — R$ 45</option><option value="25" data-servico="infantil" data-nome="Corte Infantil">Corte Infantil — R$ 25</option><option value="40" data-servico="limpeza" data-nome="Limpeza de Pele">Limpeza de Pele — R$ 40</option><option value="55" data-servico="promocao" data-nome="Combo Fim de Ano">Combo Fim de Ano — R$ 55</option></select></div>
         <div><label>Barbeiro (opcional)</label><select id="f_barber"><option>Primeiro disponível</option><option>O Delegado (Chefe)</option><option>Rafa Navalha</option><option>Diego Régua</option></select></div>
         <div><label>Data *</label><input type="date" id="f_date" required></div>
         <div><label>Horário *</label><select id="f_time"><option>09:00</option><option>10:00</option><option>11:00</option><option>13:00</option><option>14:00</option><option selected>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option></select></div>
@@ -299,10 +299,10 @@ footer{border-top:1px solid var(--line);text-align:center;padding:44px 20px;colo
   <h2 class="sec-title reveal">Estilos que <span class="gold">saem daqui</span></h2>
   <p class="sec-sub reveal">Mostra uma dessas pro barbeiro — ou traz a tua. Ele executa.</p>
   <div class="gal">
-    <div class="shot reveal"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=900&auto=format&fit=crop" alt="Degradê navalhado" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><em>MAIS PEDIDO</em><span>Degradê Navalhado</span></div>
-    <div class="shot reveal"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=900&auto=format&fit=crop" alt="Barba desenhada" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span>Barba Desenhada</span></div>
-    <div class="shot reveal"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?q=80&w=900&auto=format&fit=crop" alt="Social executivo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span>Social Executivo</span></div>
-    <div class="shot reveal"><img src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?q=80&w=900&auto=format&fit=crop" alt="Ambiente da barbearia" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><em>AMBIENTE</em><span>Nosso Espaço</span></div>
+    <div class="shot reveal"><img id="foto-galeria1" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=900&auto=format&fit=crop" alt="Degradê navalhado" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><em>MAIS PEDIDO</em><span>Degradê Navalhado</span></div>
+    <div class="shot reveal"><img id="foto-galeria2" src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=900&auto=format&fit=crop" alt="Barba desenhada" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span>Barba Desenhada</span></div>
+    <div class="shot reveal"><img id="foto-galeria3" src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?q=80&w=900&auto=format&fit=crop" alt="Social executivo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span>Social Executivo</span></div>
+    <div class="shot reveal"><img id="foto-galeria4" src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?q=80&w=900&auto=format&fit=crop" alt="Ambiente da barbearia" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><em>AMBIENTE</em><span>Nosso Espaço</span></div>
   </div>
 </section>
 
@@ -348,17 +348,17 @@ footer{border-top:1px solid var(--line);text-align:center;padding:44px 20px;colo
 <script>
 const $=id=>document.getElementById(id);
 const iso=new Date().toISOString().split('T')[0];$('f_date').min=iso;$('f_date').value=iso;
-const names={35:'Corte',60:'Combo Delegado',30:'Barba',45:'Pigmentação',25:'Corte Infantil',40:'Limpeza de Pele',55:'🎄 Combo Fim de Ano'};
+let precos={corte:35,combo:60,barba:30,pigmentacao:45,infantil:25,limpeza:40,promocao:55};const nomes={corte:'Corte',combo:'Combo Delegado',barba:'Barba',pigmentacao:'Pigmentação',infantil:'Corte Infantil',limpeza:'Limpeza de Pele',promocao:'Combo Fim de Ano'};
 function fmt(d){try{return new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})}catch(e){return d}}
 function updateTotal(){
   const v=+$('f_service').value;$('total').textContent='R$ '+v;
   const name=$('f_name').value.trim()||'(seu nome)';
-  const msg=`Olá, Barbearia do Delegado! 💈\nSou ${name} e quero agendar:\n• Serviço: ${names[v]} — R$ ${v}\n• Barbeiro: ${$('f_barber').value}\n• Data: ${fmt($('f_date').value)} às ${$('f_time').value}\nPode confirmar?`;
+  const sel=$('f_service').selectedOptions[0];const msg=`Olá, Barbearia do Delegado! 💈\nSou ${name} e quero agendar:\n• Serviço: ${sel.dataset.nome} — R$ ${v}\n• Barbeiro: ${$('f_barber').value}\n• Data: ${fmt($('f_date').value)} às ${$('f_time').value}\nPode confirmar?`;
   $('msgPreview').textContent=msg;return msg;
 }
 ['f_name','f_service','f_barber','f_date','f_time'].forEach(id=>$(id).addEventListener('input',updateTotal));
 function toast(t){const el=$('toast');if(t)el.textContent=t;el.classList.add('show');setTimeout(()=>{el.classList.remove('show');el.textContent='✅ Serviço no formulário — só nome, data e hora!'},2800)}
-function pick(v){$('f_service').value=v;updateTotal();document.getElementById('agendar').scrollIntoView({behavior:'smooth'});toast()}
+function pick(k){const o=document.querySelector(`#f_service option[data-servico="${k}"]`);if(o)$('f_service').value=o.value;updateTotal();document.getElementById('agendar').scrollIntoView({behavior:'smooth'});toast()}
 function confirmBooking(e){
   e.preventDefault();const msg=updateTotal();
   const phone='5511999990000'; // ⚠️ trocar pelo WhatsApp real do cliente
@@ -373,6 +373,24 @@ function confirmBooking(e){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 })();
+
+async function carregarDados(){
+ try{
+  const r=await fetch('dados.json?v='+Date.now()); if(!r.ok)return; const d=await r.json();
+  Object.assign(precos,d.precos||{});
+  if(d.promocao){precos.promocao=d.promocao.preco;
+    document.querySelector('[data-promo-section]').style.display=d.promocao.ativa?'':'none';
+    $('promo-titulo').textContent=d.promocao.titulo;
+    $('promo-preco').innerHTML='R$ '+d.promocao.preco+(d.promocao.precoAntigo?' <s>R$ '+d.promocao.precoAntigo+'</s>':'');
+    nomes.promocao=d.promocao.titulo;}
+  document.querySelectorAll('[data-preco]').forEach(el=>el.textContent='R$ '+precos[el.dataset.preco]);
+  document.querySelectorAll('#f_service option[data-servico]').forEach(o=>{const k=o.dataset.servico;o.value=precos[k];o.dataset.nome=nomes[k];o.textContent=nomes[k]+' — R$ '+precos[k];});
+  if(d.fotos){if(d.fotos.capa)document.querySelector('.hero-bg').style.backgroundImage=`url('${d.fotos.capa}')`;
+    Object.keys(d.fotos).forEach(k=>{const img=$('foto-'+k);if(img&&d.fotos[k])img.src=d.fotos[k];});}
+  updateTotal();
+ }catch(e){}
+}
+carregarDados();
 </script>
 </body>
 </html>
