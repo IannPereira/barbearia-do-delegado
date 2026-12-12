@@ -50,7 +50,7 @@ img.prev{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-top:
 </div>
 
 <h2>Fotos (cole o link da foto)</h2>
-<p class="note">Use o link direto de uma foto já publicada na internet, por exemplo do Instagram ou de um álbum. Trocar o link troca a foto no site.</p>
+<p class="note">Escolha uma foto do celular ou cole o link de uma foto já publicada na internet. Ao salvar, a foto escolhida sobe pro site.</p>
 <div id="fotos"></div>
 
 <button id="salvar">Salvar no site</button>
@@ -64,9 +64,10 @@ const $=id=>document.getElementById(id);
 const fotosDiv=$('fotos');
 FOTOS.forEach(([k,label])=>{
   const wrap=document.createElement('div');
-  wrap.innerHTML=`<label>${label}</label><input id="f-${k}" type="url"><img class="prev" id="prev-${k}" alt="">`;
+  wrap.innerHTML=`<label>${label}</label><input id="file-${k}" type="file" accept="image/*"><input id="f-${k}" type="url" placeholder="ou cole o link da foto" style="margin-top:8px"><img class="prev" id="prev-${k}" alt="">`;
   fotosDiv.appendChild(wrap);
-  wrap.querySelector('input').addEventListener('input',e=>{$('prev-'+k).src=e.target.value;});
+  wrap.querySelector('#f-'+k).addEventListener('input',e=>{$('prev-'+k).src=e.target.value;});
+  wrap.querySelector('#file-'+k).addEventListener('change',e=>{const f=e.target.files[0];if(f)$('prev-'+k).src=URL.createObjectURL(f);});
 });
 $('token').value=localStorage.getItem('delegado-token')||'';
 async function carregar(){
@@ -91,6 +92,20 @@ function coletar(){
       preco:Number($('promo-preco').value)||0,precoAntigo:Number($('promo-antigo').value)||0},
     fotos};
 }
+
+async function subirFotos(headers){
+  for(const [k] of FOTOS){
+    const file=$('file-'+k).files[0];
+    if(!file)continue;
+    const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+    const caminho=`fotos/${k}-${Date.now()}.${ext}`;
+    const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(file);});
+    const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${caminho}`,{
+      method:'PUT',headers,body:JSON.stringify({message:'Foto pelo painel: '+k,content:b64,branch:'main'})});
+    if(!r.ok)throw new Error('foto '+k+' não subiu ('+r.status+')');
+    $('f-'+k).value=`https://iannpereira.github.io/${REPO}/${caminho}`;
+  }
+}
 $('salvar').addEventListener('click',async()=>{
   const token=$('token').value.trim();
   if(!token){$('status').textContent='Cole sua chave de administrador primeiro.';return;}
@@ -98,6 +113,7 @@ $('salvar').addEventListener('click',async()=>{
   const btn=$('salvar');btn.disabled=true;$('status').textContent='Salvando…';
   const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'};
   try{
+    await subirFotos(headers);
     const atual=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}?ref=main`,{headers});
     if(!atual.ok)throw new Error('chave recusada ('+atual.status+')');
     const meta=await atual.json();
