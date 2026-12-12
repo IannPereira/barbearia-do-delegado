@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barbearia do Delegado — Ordem na cadeira. Respeito no visual.</title>
+<meta name="description" content="Corte, barba e estilo com padrão de autoridade. Agende pelo WhatsApp em menos de 1 minuto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--panel:#141416;--gold:#c9a227;--gold2:#eecd6b;--text:#f3efe4;--muted:#9c978c;--line:#26262a;--green:#25d366}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+::selection{background:var(--gold);color:#000}
+a{color:inherit;text-decoration:none}
+.display{font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:.06em;font-weight:400}
+.serif{font-family:"Playfair Display",Georgia,serif}
+.gold{color:var(--gold2)}
+/* ---------- pole + topbar ---------- */
+.pole{height:7px;background:repeating-linear-gradient(45deg,#a4161a 0 20px,#f3efe4 20px 40px,#1d3557 40px 60px,#f3efe4 60px 80px);background-size:200% 100%;animation:pole 1.8s linear infinite}
+@keyframes pole{to{background-position:80px 0}}
+header{position:sticky;top:0;z-index:60;background:rgba(11,11,12,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:13px 22px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px}
+.seal{width:48px;height:48px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f5dd8a,var(--gold) 55%,#6e560d);display:grid;place-items:center;color:#171104;font-size:20px;font-weight:900;box-shadow:0 0 0 2px #0b0b0c,0 0 0 4px var(--gold);animation:spinSlow 14s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.logo b{font-family:"Bebas Neue",sans-serif;font-size:1.35rem;letter-spacing:.08em;line-height:1}
+.logo small{display:block;color:var(--muted);font-size:.66rem;letter-spacing:2.5px;text-transform:uppercase;font-family:Inter,sans-serif;font-weight:600}
+.nav nav{display:flex;gap:26px;font-size:.9rem;color:var(--muted);font-weight:600}
+.nav nav a:hover{color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171104;font-weight:800;padding:14px 26px;border-radius:999px;border:0;cursor:pointer;font-size:.95rem;box-shadow:0 10px 30px rgba(201,162,39,.35);transition:.25s;font-family:inherit}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(201,162,39,.5)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid #3d3d42;box-shadow:none}
+.btn.ghost:hover{border-color:var(--gold2);color:var(--gold2)}
+.btn.green{background:linear-gradient(135deg,#3ae374,var(--green));color:#04150a;box-shadow:0 10px 30px rgba(37,211,102,.35)}
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0}
+.hero-bg{background:radial-gradient(700px 420px at 78% 32%,rgba(201,162,39,.34),transparent 60%),radial-gradient(600px 500px at 90% 85%,rgba(164,22,26,.22),transparent 60%),linear-gradient(140deg,#241a10,#101012 55%,#0b0b0c)} .hero-art{position:absolute;right:-30px;top:50%;transform:translateY(-50%);font-size:min(38vw,520px);opacity:.16;line-height:1} .hero-wm{position:absolute;right:0;bottom:6px;font-family:"Bebas Neue",sans-serif;font-size:min(16vw,210px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(238,205,107,.22);text-align:right;padding-right:10px}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0c 8%,rgba(11,11,12,.72) 45%,rgba(11,11,12,.15) 80%),linear-gradient(0deg,var(--bg),transparent 35%),radial-gradient(800px 420px at 18% 20%,rgba(201,162,39,.18),transparent 60%)}
+.hero-in{position:relative;z-index:2;max-width:1240px;margin:auto;padding:80px 22px;width:100%}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(238,205,107,.5);background:rgba(0,0,0,.4);color:var(--gold2);padding:8px 16px;border-radius:999px;font-size:.74rem;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;margin-bottom:22px}
+.hero h1{font-family:"Bebas Neue",sans-serif;font-size:clamp(3.4rem,10vw,7.5rem);line-height:.92;letter-spacing:.02em;text-transform:uppercase}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:2px var(--gold2)}
+.hero .tag{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(1.15rem,2.4vw,1.6rem);color:#e8e2d0;margin:18px 0 6px}
+.hero p.lead{color:#c9c4b6;max-width:540px;font-size:1.05rem;margin-bottom:30px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero-stats{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap}
+.stat{background:rgba(10,10,11,.66);backdrop-filter:blur(8px);border:1px solid #34343a;border-radius:16px;padding:14px 20px;min-width:140px}
+.stat b{font-family:"Bebas Neue",sans-serif;font-size:1.7rem;color:var(--gold2);letter-spacing:.05em;display:block;line-height:1}
+.stat span{color:var(--muted);font-size:.8rem}
+/* marquee */
+.marquee{border-block:1px solid var(--gold);background:#121005;padding:14px 0;overflow:hidden;white-space:nowrap}
+.marquee .track{display:inline-block;animation:mq 22s linear infinite;font-family:"Bebas Neue",sans-serif;font-size:1.3rem;letter-spacing:.15em;color:var(--gold2)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* ---------- sections ---------- */
+section{max-width:1240px;margin:auto;padding:84px 22px}
+.kicker{color:var(--gold2);letter-spacing:3px;text-transform:uppercase;font-size:.75rem;font-weight:800;text-align:center}
+.sec-title{font-family:"Bebas Neue",sans-serif;font-size:clamp(2.2rem,5vw,3.6rem);text-align:center;letter-spacing:.04em;margin:8px 0 10px;line-height:1}
+.sec-sub{text-align:center;color:var(--muted);max-width:600px;margin:0 auto 44px}
+/* services editorial list */
+.svc{border-top:1px solid var(--line)}
+.svc-row{display:grid;grid-template-columns:90px 1fr auto auto;align-items:center;gap:22px;padding:26px 10px;border-bottom:1px solid var(--line);transition:.25s;cursor:pointer;position:relative}
+.svc-row:hover{background:linear-gradient(90deg,rgba(201,162,39,.10),transparent);padding-left:22px}
+.svc-row .idx{font-family:"Playfair Display",serif;font-style:italic;color:var(--gold2);font-size:1.1rem}
+.svc-row h3{font-family:"Bebas Neue",sans-serif;font-size:1.7rem;letter-spacing:.05em;font-weight:400}
+.svc-row p{color:var(--muted);font-size:.9rem;max-width:480px}
+.svc-row .meta{text-align:right}
+.svc-row .price{font-family:"Bebas Neue",sans-serif;font-size:2rem;color:var(--gold2)}
+.svc-row .time{color:var(--muted);font-size:.82rem}
+.svc-row .go{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold2);font-size:1.2rem;transition:.25s}
+.svc-row:hover .go{background:var(--gold);color:#000;transform:rotate(-45deg)}
+.pop{background:linear-gradient(90deg,rgba(201,162,39,.14),transparent)}
+.popflag{display:inline-block;background:var(--gold);color:#000;font-size:.68rem;font-weight:900;letter-spacing:1px;padding:3px 10px;border-radius:999px;vertical-align:middle;margin-left:10px;font-family:Inter,sans-serif}
+@media(max-width:720px){.svc-row{grid-template-columns:1fr auto}.svc-row .idx,.svc-row .go{display:none}}
+/* experience split */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.photo{border-radius:22px;overflow:hidden;border:1px solid #333;position:relative;box-shadow:20px 20px 0 rgba(201,162,39,.25)}
+.photo{min-height:380px;background:radial-gradient(500px 340px at 50% 30%,rgba(238,205,107,.28),transparent 65%),linear-gradient(150deg,#2b2114,#141416 60%,#0d0d0f);display:grid;place-items:center} .photo-art{font-size:150px;line-height:1;filter:drop-shadow(0 24px 30px rgba(0,0,0,.6))} .photo-ring{position:absolute;width:280px;height:280px;border:1px solid rgba(238,205,107,.45);border-radius:50%;box-shadow:inset 0 0 0 18px rgba(0,0,0,.18)}
+.photo:hover img{transform:scale(1.06)}
+.photo .cap{position:absolute;left:16px;bottom:16px;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);border:1px solid var(--gold);border-radius:12px;padding:10px 16px;font-size:.85rem}
+.split h2{font-family:"Bebas Neue",sans-serif;font-size:clamp(2rem,4vw,3rem);line-height:1;margin-bottom:14px}
+.split p{color:var(--muted);margin-bottom:16px}
+.checks{list-style:none;margin:18px 0 26px}
+.checks li{padding:9px 0;border-bottom:1px dashed #2e2e33;color:#ddd8ca}
+.checks li::before{content:"◆ ";color:var(--gold2)}
+/* combo banner */
+.combo{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--gold)}
+.combo img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4}
+.combo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,8,.94),rgba(8,8,8,.45))}
+.combo-in{position:relative;z-index:2;padding:52px 34px;text-align:center}
+.combo-in .price{font-family:"Bebas Neue",sans-serif;font-size:clamp(3rem,7vw,4.6rem);color:var(--gold2);line-height:1}
+.combo-in s{color:var(--muted);font-size:1.6rem}
+/* booking */
+.book-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:start}
+@media(max-width:900px){.book-wrap{grid-template-columns:1fr}}
+.steps{display:flex;flex-direction:column;gap:14px}
+.step{display:flex;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.step .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#000;font-weight:900;display:grid;place-items:center}
+.step h4{margin-bottom:2px}.step p{color:var(--muted);font-size:.9rem}
+form.book{background:var(--panel);border:1px solid #333;border-radius:24px;padding:30px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+@media(max-width:600px){.fgrid{grid-template-columns:1fr}}
+label{display:block;font-size:.72rem;color:var(--gold2);margin-bottom:6px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+input,select{width:100%;background:#0e0e10;border:1px solid #3a3a40;color:var(--text);border-radius:12px;padding:13px 14px;font-size:.97rem;font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.totalbox{display:flex;justify-content:space-between;align-items:center;background:#0b0b0c;border:1px dashed var(--gold);border-radius:14px;padding:15px 18px;margin:18px 0}
+#msgPreview{background:#0a120c;border:1px solid #23402c;border-radius:12px;padding:14px;color:#8be8a8;font-size:.88rem;white-space:pre-wrap;margin:8px 0 18px;min-height:70px;font-family:ui-monospace,Consolas,monospace}
+/* team */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.person{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:34px 22px;text-align:center;transition:.3s}
+.person:hover{transform:translateY(-6px);border-color:var(--gold)}
+.avatar{width:104px;height:104px;margin:auto;border-radius:50%;display:grid;place-items:center;font-size:2.6rem;background:radial-gradient(circle at 35% 30%,#3c3c41,#151517);border:2px solid var(--gold);box-shadow:0 0 0 6px rgba(201,162,39,.15)}
+.person h3{font-family:"Bebas Neue",sans-serif;font-size:1.5rem;letter-spacing:.06em;margin:14px 0 2px;font-weight:400}
+.role{color:var(--gold2);font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700}
+.person p{color:var(--muted);font-size:.9rem;margin-top:8px}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:860px){.gal{grid-template-columns:repeat(2,1fr)}}
+.shot{height:280px;border-radius:18px;overflow:hidden;position:relative;border:1px solid #2c2c30}
+.shot{background:linear-gradient(150deg,#2b2114,#141416 65%,#0d0d0f);display:grid;place-items:center} .shot:nth-child(2){background:linear-gradient(150deg,#33200f,#151310 65%)} .shot:nth-child(3){background:linear-gradient(150deg,#1e2430,#121317 65%)} .shot:nth-child(4){background:linear-gradient(150deg,#301418,#141013 65%)}
+.shot:hover img{transform:scale(1.1)}
+.shot span{position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(0,0,0,.88));padding:34px 14px 12px;font-family:"Bebas Neue",sans-serif;letter-spacing:.1em;font-size:1.05rem}
+.shot em{position:absolute;top:12px;left:12px;background:var(--gold);color:#000;font-style:normal;font-size:.68rem;font-weight:900;padding:4px 10px;border-radius:999px;letter-spacing:1px}
+/* testimonials */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.quote{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;position:relative}
+.quote::before{content:"“";position:absolute;top:-6px;left:18px;font-family:"Playfair Display",serif;font-size:4.5rem;color:var(--gold);opacity:.5}
+.quote p{font-family:"Playfair Display",serif;font-style:italic;font-size:1.05rem;color:#ece7d8;margin:22px 0 12px}
+.quote small{color:var(--muted)}
+/* info */
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.infocard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px}
+.infocard h3{font-family:"Bebas Neue",sans-serif;font-size:1.4rem;letter-spacing:.06em;font-weight:400;margin-bottom:8px}
+.infocard p{color:var(--muted);font-size:.93rem}
+.status{display:inline-block;padding:5px 13px;border-radius:999px;font-weight:800;font-size:.78rem;background:#14532d;color:#86efac;margin-bottom:10px}
+.status.closed{background:#7f1d1d;color:#fecaca}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:10px;max-width:820px;margin-inline:auto}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--muted);margin-top:8px}
+footer{border-top:1px solid var(--line);text-align:center;padding:44px 20px;color:var(--muted)}
+.float{position:fixed;right:18px;bottom:18px;z-index:70;background:var(--green);color:#04150a;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:1.8rem;box-shadow:0 12px 32px rgba(0,0,0,.55);animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:96px;background:#14532d;color:#dcfce7;padding:13px 24px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:71;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.reveal{opacity:0;transform:translateY(28px);transition:.8s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:700px){.nav nav{display:none}}
+</style>
+</head>
+<body>
+<div class="pole"></div>
+<header><div class="nav">
+  <a class="logo" href="#topo"><span class="seal">★</span><span><b>Barbearia do <span class="gold">Delegado</span></b><small>Est. — Ordem &amp; Estilo</small></span></a>
+  <nav><a href="#servicos">Serviços</a><a href="#experiencia">Experiência</a><a href="#equipe">Barbeiros</a><a href="#galeria">Estilos</a><a href="#infos">Horários</a></nav>
+  <a class="btn" href="#agendar">Agendar agora</a>
+</div></header>
+
+<main id="topo">
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"><div class="hero-art">💈</div><div class="hero-wm">DELEGADO<br>★ ★ ★</div></div>
+  <div class="hero-in">
+    <span class="eyebrow">★ Barbearia premium · padrão de autoridade</span>
+    <h1>Barbearia<br>do <span class="outline">Delegado</span></h1>
+    <p class="tag">“Ordem na cadeira. Respeito no visual.”</p>
+    <p class="lead">Corte milimétrico, barba desenhada na navalha e atendimento pontual do primeiro café ao acabamento final. Preço fechado, cadeira garantida, zero enrolação.</p>
+    <div class="hero-cta">
+      <a class="btn green" href="#agendar">💬 Agendar pelo WhatsApp</a>
+      <a class="btn ghost" href="#servicos">Ver serviços &amp; preços ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>4,9 ★</b><span>+480 avaliações</span></div>
+      <div class="stat"><b>14 anos</b><span>de navalha e tesoura</span></div>
+      <div class="stat"><b>&lt; 1 min</b><span>pra agendar online</span></div>
+      <div class="stat"><b>100%</b><span>horário respeitado</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="marquee"><div class="track">✂️ CORTE &nbsp;★&nbsp; 🪒 BARBA NA NAVALHA &nbsp;★&nbsp; 👑 COMBO DELEGADO &nbsp;★&nbsp; 🎨 PIGMENTAÇÃO &nbsp;★&nbsp; 🔥 FREESTYLE &nbsp;★&nbsp; ✂️ CORTE &nbsp;★&nbsp; 🪒 BARBA NA NAVALHA &nbsp;★&nbsp; 👑 COMBO DELEGADO &nbsp;★&nbsp; 🎨 PIGMENTAÇÃO &nbsp;★&nbsp; 🔥 FREESTYLE &nbsp;★&nbsp; </div></div>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <p class="kicker reveal">— Tabela sem surpresa —</p>
+  <h2 class="sec-title reveal">Serviços &amp; <span class="gold">Preços</span></h2>
+  <p class="sec-sub reveal">Clica no serviço e ele já entra montado no formulário de agendamento. Preço combinado antes de sentar na cadeira.</p>
+  <div class="svc reveal">
+    <div class="svc-row" onclick="pick(35)"><span class="idx">01</span><div><h3>Corte Social / Degradê</h3><p>Tesoura ou máquina, acabamento na navalha, lavagem e finalização.</p></div><div class="meta"><div class="price">R$ 35</div><div class="time">⏱ 40 min</div></div><span class="go">→</span></div>
+    <div class="svc-row pop" onclick="pick(60)"><span class="idx">02</span><div><h3>Combo Delegado <span class="popflag">★ Mais pedido</span></h3><p>Corte completo + barba desenhada + toalha quente + sobrancelha + bebida cortesia.</p></div><div class="meta"><div class="price">R$ 60</div><div class="time">⏱ 1h15 · economiza R$ 15</div></div><span class="go">→</span></div>
+    <div class="svc-row" onclick="pick(30)"><span class="idx">03</span><div><h3>Barba Terapia</h3><p>Navalha, toalha quente, desenho respeitando teu rosto, óleo e balm premium.</p></div><div class="meta"><div class="price">R$ 30</div><div class="time">⏱ 35 min</div></div><span class="go">→</span></div>
+    <div class="svc-row" onclick="pick(45)"><span class="idx">04</span><div><h3>Pigmentação / Platinado</h3><p>Cobertura natural sem mancha, com teste de mecha incluso.</p></div><div class="meta"><div class="price">R$ 45</div><div class="time">⏱ 50 min</div></div><span class="go">→</span></div>
+    <div class="svc-row" onclick="pick(25)"><span class="idx">05</span><div><h3>Corte Infantil</h3><p>Até 12 anos. Paciência, cadeira especial e primeiro corte como lembrança.</p></div><div class="meta"><div class="price">R$ 25</div><div class="time">⏱ 30 min</div></div><span class="go">→</span></div>
+    <div class="svc-row" onclick="pick(40)"><span class="idx">06</span><div><h3>Limpeza de Pele Express</h3><p>Extração leve + hidratação. A companheira perfeita pós-barba.</p></div><div class="meta"><div class="price">R$ 40</div><div class="time">⏱ 30 min</div></div><span class="go">→</span></div>
+  </div>
+</section>
+
+<!-- EXPERIÊNCIA -->
+<section id="experiencia" style="padding-top:0">
+  <div class="split">
+    <div class="photo reveal"><span class="photo-ring"></span><span class="photo-art">🪒</span><div class="cap">🪒 Ritual da toalha quente — assinatura da casa</div></div>
+    <div class="reveal">
+      <p class="kicker" style="text-align:left">— A experiência —</p>
+      <h2>Não é só um corte.<br>É um <span class="gold">ritual</span>.</h2>
+      <p>Quem entra na Barbearia do Delegado não senta numa cadeira qualquer: senta num posto de comando. Cada detalhe — do café servido ao último fio alinhado — segue protocolo.</p>
+      <ul class="checks">
+        <li><b>Protocolo de higiene</b> visível: lâmina nova, ferramentas esterilizadas</li>
+        <li><b>Horário marcado é horário cumprido</b> — tua cadeira espera por ti</li>
+        <li><b>Diagnóstico antes da tesoura</b>: formato do rosto manda no desenho</li>
+        <li><b>Finalização com produto premium</b> e orientação pra manter em casa</li>
+      </ul>
+      <a class="btn" href="#agendar">Quero viver isso →</a>
+    </div>
+  </div>
+  <div style="height:54px"></div>
+  <div class="split">
+    <div class="reveal">
+      <p class="kicker" style="text-align:left">— Ferramentas de respeito —</p>
+      <h2>Navalha afiada.<br><span class="gold">Padrão</span> absoluto.</h2>
+      <p>Ferramenta certa pro serviço certo: navalha japonesa pro desenho, máquina profissional pro fade, tesoura de precisão pro social clássico. Nada de improviso.</p>
+      <ul class="checks">
+        <li>Degradê limpo, sem marcação, sem degrau</li>
+        <li>Barba simétrica medida no olho — e na régua</li>
+        <li>Acabamento com navalha em contorno e nuca</li>
+      </ul>
+      <a class="btn ghost" href="#galeria">Ver estilos saindo daqui</a>
+    </div>
+    <div class="photo reveal"><span class="photo-ring"></span><span class="photo-art">✂️</span><div class="cap">✂️ Kit profissional — nada de gambiarra</div></div>
+  </div>
+</section>
+
+<!-- COMBO FIM DE ANO -->
+<section id="combo" style="padding-top:0">
+  <div class="combo reveal">
+    
+    <div class="combo-in">
+      <span class="eyebrow">🎄 Especial fim de ano · até 31/12</span>
+      <h2 class="display" style="font-size:clamp(2rem,4.5vw,3.2rem)">Combo Fim de Ano</h2>
+      <p style="color:#d8d2c2">Corte + barba + sobrancelha alinhada pra entrar no ano novo no visual que tu merece.</p>
+      <div class="price">R$ 55 <s>R$ 75</s></div>
+      <p style="color:var(--muted);margin-bottom:22px">Vagas limitadas por horário · não acumulativo</p>
+      <button class="btn green" onclick="pick(55)">Garantir meu horário 🎄</button>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDAMENTO -->
+<section id="agendar" style="padding-top:0">
+  <p class="kicker reveal">— Sem cadastro, sem senha —</p>
+  <h2 class="sec-title reveal">Agende em <span class="gold">1 minuto</span></h2>
+  <p class="sec-sub reveal">Três passos e tua cadeira tá reservada. A mensagem vai prontinha pro WhatsApp da barbearia.</p>
+  <div class="book-wrap">
+    <div class="steps reveal">
+      <div class="step"><span class="n">1</span><div><h4>Escolhe o serviço</h4><p>Na lista de preços ou aqui no formulário — o valor já entra calculado.</p></div></div>
+      <div class="step"><span class="n">2</span><div><h4>Data, hora e barbeiro</h4><p>Escolhe quem assina o corte ou deixa com o primeiro disponível.</p></div></div>
+      <div class="step"><span class="n">3</span><div><h4>Confirma no WhatsApp</h4><p>Abre a conversa com tudo preenchido. É só apertar enviar. Simples assim.</p></div></div>
+      <div class="step" style="border-color:var(--gold)"><span class="n">★</span><div><h4>Chega e senta</h4><p>Tua cadeira tá reservada no teu horário. Pontualidade é lei por aqui.</p></div></div>
+    </div>
+    <form class="book reveal" onsubmit="return confirmBooking(event)">
+      <div class="fgrid">
+        <div><label>Seu nome *</label><input id="f_name" required placeholder="Ex: Carlos Menezes"></div>
+        <div><label>WhatsApp *</label><input id="f_phone" required placeholder="(11) 99999-0000"></div>
+        <div><label>Serviço</label><select id="f_service" onchange="updateTotal()"><option value="35">Corte — R$ 35</option><option value="60" selected>Combo Delegado — R$ 60</option><option value="30">Barba — R$ 30</option><option value="45">Pigmentação — R$ 45</option><option value="25">Corte Infantil — R$ 25</option><option value="40">Limpeza de Pele — R$ 40</option><option value="55">🎄 Combo Fim de Ano — R$ 55</option></select></div>
+        <div><label>Barbeiro (opcional)</label><select id="f_barber"><option>Primeiro disponível</option><option>O Delegado (Chefe)</option><option>Rafa Navalha</option><option>Diego Régua</option></select></div>
+        <div><label>Data *</label><input type="date" id="f_date" required></div>
+        <div><label>Horário *</label><select id="f_time"><option>09:00</option><option>10:00</option><option>11:00</option><option>13:00</option><option>14:00</option><option selected>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option></select></div>
+      </div>
+      <div class="totalbox"><span>💰 Total estimado</span><b id="total" style="color:var(--gold2);font-size:1.35rem;font-family:'Bebas Neue',sans-serif;letter-spacing:.05em">R$ 60</b></div>
+      <label style="color:#8be8a8">Mensagem pronta pro WhatsApp 👇</label>
+      <div id="msgPreview"></div>
+      <button class="btn green" style="width:100%;justify-content:center" type="submit">✅ Confirmar no WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<!-- EQUIPE -->
+<section id="equipe" style="padding-top:0">
+  <p class="kicker reveal">— Quem assina o corte —</p>
+  <h2 class="sec-title reveal">O <span class="gold">Esquadrão</span></h2>
+  <p class="sec-sub reveal">Time pequeno de propósito: cada cadeira tem dono, cada cliente é chamado pelo nome.</p>
+  <div class="team">
+    <div class="person reveal"><div class="avatar">👮‍♂️</div><h3>O Delegado</h3><div class="role">Fundador · Chefe da cadeira</div><p>★★★★★ 5,0 · 14 anos de navalha<br>Degradê e social clássico impecáveis.</p></div>
+    <div class="person reveal"><div class="avatar">🪒</div><h3>Rafa Navalha</h3><div class="role">Barba &amp; Desenho</div><p>★★★★★ 4,9 · especialista em toalha quente<br>Freestyle limpo, simetria cirúrgica.</p></div>
+    <div class="person reveal"><div class="avatar">📐</div><h3>Diego Régua</h3><div class="role">Fade &amp; Pigmentação</div><p>★★★★★ 4,9 · referência em platinado<br>Acabamento que aguenta o close da foto.</p></div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria" style="padding-top:0">
+  <p class="kicker reveal">— Referências reais —</p>
+  <h2 class="sec-title reveal">Estilos que <span class="gold">saem daqui</span></h2>
+  <p class="sec-sub reveal">Mostra uma dessas pro barbeiro — ou traz a tua. Ele executa.</p>
+  <div class="gal">
+    <div class="shot reveal"><span style="font-size:84px;line-height:1">✂️</span><em>MAIS PEDIDO</em><span>Degradê Navalhado</span></div>
+    <div class="shot reveal"><span style="font-size:84px;line-height:1">🪒</span><span>Barba Desenhada</span></div>
+    <div class="shot reveal"><span style="font-size:84px;line-height:1">👑</span><span>Social Executivo</span></div>
+    <div class="shot reveal"><span style="font-size:84px;line-height:1">💈</span><em>AMBIENTE</em><span>Nosso Espaço</span></div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos" style="padding-top:0">
+  <p class="kicker reveal">— Prova social —</p>
+  <h2 class="sec-title reveal">Cliente fala <span class="gold">mais alto</span></h2>
+  <p class="sec-sub reveal">Depoimentos de demonstração — antes de publicar, troque pelos reais do Google/Instagram do cliente.</p>
+  <div class="grid3">
+    <div class="quote reveal"><p>Cheguei pedindo degradê simples. Saí com o melhor corte da minha vida e foto pra postar. Virei cliente fixo.</p><small>— Anderson R. · cliente há 2 anos ★★★★★</small></div>
+    <div class="quote reveal"><p>Agendei pelo site em 1 minuto, zero espera. Barba desenhada no capricho e o preço exatamente o combinado.</p><small>— Felipe M. · combo delegado ★★★★★</small></div>
+    <div class="quote reveal"><p>Levo meu filho desde os 7 anos. Paciência rara e um ambiente onde a família inteira fica à vontade.</p><small>— Marcos T. · corte infantil ★★★★★</small></div>
+  </div>
+</section>
+
+<!-- INFOS -->
+<section id="infos" style="padding-top:0">
+  <p class="kicker reveal">— Sem burocracia —</p>
+  <h2 class="sec-title reveal">Horários &amp; <span class="gold">Localização</span></h2>
+  <p class="sec-sub reveal">Endereço e telefone são placeholders — troque pelos dados reais do cliente em 2 minutos de edição.</p>
+  <div class="info">
+    <div class="infocard reveal"><h3>🕐 Horários</h3><span id="openStatus"></span><p>Seg–Sex: 09h–20h<br>Sábado: 09h–19h<br>Domingo: fechado<br><span style="color:var(--gold2)">Tolerância de atraso: 10 min</span></p></div>
+    <div class="infocard reveal"><h3>📍 Endereço</h3><p>Av. Principal, 1234 — Centro<br>Sua Cidade / UF</p><a class="btn ghost" style="margin-top:16px;padding:11px 20px" href="https://www.google.com/maps/search/?api=1&query=barbearia+centro" target="_blank" rel="noopener">Traçar rota ↗</a></div>
+    <div class="infocard reveal"><h3>📲 Contato direto</h3><p>WhatsApp: (11) 99999-0000<br>Instagram: @barbeariadodelegado</p><p style="margin-top:10px">💳 Pix · Cartão · Dinheiro<br>🚗 Estacionamento no local</p></div>
+  </div>
+  <div style="height:34px"></div>
+  <details class="reveal"><summary>Preciso agendar ou posso só chegar?</summary><p>Pode chegar, mas com agendamento tua cadeira está garantida no horário — principalmente sexta e sábado, que lotam.</p></details>
+  <details class="reveal"><summary>Posso escolher o barbeiro?</summary><p>Sim. No formulário tu escolhe o profissional ou pede o primeiro disponível.</p></details>
+  <details class="reveal"><summary>E se eu atrasar?</summary><p>Tolerância de 10 minutos. Passou disso, remarca sem custo — é só chamar no WhatsApp.</p></details>
+  <details class="reveal"><summary>Atendem criança?</summary><p>Sim, corte infantil pra qualquer idade, com cadeira especial e paciência de sobra.</p></details>
+</section>
+</main>
+
+<footer>
+  <div class="pole" style="margin-bottom:28px"></div>
+  <div class="display" style="font-size:1.9rem;color:var(--text);letter-spacing:.08em">Barbearia do <span class="gold">Delegado</span></div>
+  <p style="margin:8px 0">Ordem na cadeira. Respeito no visual. ★</p>
+  <p style="font-size:.82rem">Site de demonstração modelado pra converter visitante em cadeira ocupada.</p>
+</footer>
+<a class="float" href="#agendar" aria-label="Agendar pelo WhatsApp">💬</a>
+<div class="toast" id="toast">✅ Serviço no formulário — só nome, data e hora!</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const iso=new Date().toISOString().split('T')[0];$('f_date').min=iso;$('f_date').value=iso;
+const names={35:'Corte',60:'Combo Delegado',30:'Barba',45:'Pigmentação',25:'Corte Infantil',40:'Limpeza de Pele',55:'🎄 Combo Fim de Ano'};
+function fmt(d){try{return new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})}catch(e){return d}}
+function updateTotal(){
+  const v=+$('f_service').value;$('total').textContent='R$ '+v;
+  const name=$('f_name').value.trim()||'(seu nome)';
+  const msg=`Olá, Barbearia do Delegado! 💈\nSou ${name} e quero agendar:\n• Serviço: ${names[v]} — R$ ${v}\n• Barbeiro: ${$('f_barber').value}\n• Data: ${fmt($('f_date').value)} às ${$('f_time').value}\nPode confirmar?`;
+  $('msgPreview').textContent=msg;return msg;
+}
+['f_name','f_service','f_barber','f_date','f_time'].forEach(id=>$(id).addEventListener('input',updateTotal));
+function toast(t){const el=$('toast');if(t)el.textContent=t;el.classList.add('show');setTimeout(()=>{el.classList.remove('show');el.textContent='✅ Serviço no formulário — só nome, data e hora!'},2800)}
+function pick(v){$('f_service').value=v;updateTotal();document.getElementById('agendar').scrollIntoView({behavior:'smooth'});toast()}
+function confirmBooking(e){
+  e.preventDefault();const msg=updateTotal();
+  const phone='5511999990000'; // ⚠️ trocar pelo WhatsApp real do cliente
+  window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank');
+  toast('🚀 Abrindo o WhatsApp com tua mensagem pronta!');return false;
+}
+(function(){
+  const now=new Date(),h=now.getHours(),day=now.getDay();
+  const open=(day>=1&&day<=5&&h>=9&&h<20)||(day===6&&h>=9&&h<19);
+  $('openStatus').innerHTML=open?'<span class="status">● Aberto agora</span>':'<span class="status closed">● Fechado agora</span>';
+  updateTotal();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>
