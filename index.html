@@ -160,8 +160,8 @@ footer{border-top:1px solid var(--line);text-align:center;padding:44px 20px;colo
 <div class="pole"></div>
 <header><div class="nav">
   <a class="logo" href="#topo"><span class="seal">★</span><span><b>Barbearia do <span class="gold">Delegado</span></b><small>Est. — Ordem &amp; Estilo</small></span></a>
-  <nav><a href="#servicos">Serviços</a><a href="#experiencia">Experiência</a><a href="#equipe">Barbeiros</a><a href="#galeria">Estilos</a><a href="#infos">Horários</a></nav>
-  <a class="btn" href="#agendar">Agendar agora</a>
+  <nav><a href="#servicos">Serviços</a><a href="#experiencia">Experiência</a><a href="#equipe">Barbeiros</a><a href="#galeria">Estilos</a><a href="#infos">Horários</a><a href="agenda.html">Agenda</a></nav>
+  <a class="btn" href="agenda.html">Agendar agora</a>
 </div></header>
 
 <main id="topo">
@@ -174,7 +174,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:44px 20px;colo
     <p class="tag">“Ordem na cadeira. Respeito no visual.”</p>
     <p class="lead">Corte milimétrico, barba desenhada na navalha e atendimento pontual do primeiro café ao acabamento final. Preço fechado, cadeira garantida, zero enrolação.</p>
     <div class="hero-cta">
-      <a class="btn green" href="#agendar">💬 Agendar pelo WhatsApp</a>
+      <a class="btn green" href="agenda.html">💈 Entrar na fila da agenda</a>
       <a class="btn ghost" href="#servicos">Ver serviços &amp; preços ↓</a>
     </div>
     <div class="hero-stats">
@@ -256,7 +256,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:44px 20px;colo
 <section id="agendar" style="padding-top:0">
   <p class="kicker reveal">— Sem cadastro, sem senha —</p>
   <h2 class="sec-title reveal">Agende em <span class="gold">1 minuto</span></h2>
-  <p class="sec-sub reveal">Três passos e tua cadeira tá reservada. A mensagem vai prontinha pro WhatsApp da barbearia.</p>
+  <p class="sec-sub reveal">Três passos e tua cadeira tá reservada. A mensagem vai prontinha pro WhatsApp da barbearia.<br><a href="agenda.html" style="color:var(--gold2);font-weight:800">Ver agenda dos barbeiros e entrar na fila →</a></p>
   <div class="book-wrap">
     <div class="steps reveal">
       <div class="step"><span class="n">1</span><div><h4>Escolhe o serviço</h4><p>Na lista de preços ou aqui no formulário — o valor já entra calculado.</p></div></div>
@@ -269,7 +269,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:44px 20px;colo
         <div><label>Seu nome *</label><input id="f_name" required placeholder="Ex: Carlos Menezes"></div>
         <div><label>WhatsApp *</label><input id="f_phone" required placeholder="(11) 99999-0000"></div>
         <div><label>Serviço</label><select id="f_service" onchange="updateTotal()"><option value="35" data-servico="corte" data-nome="Corte">Corte — R$ 35</option><option value="60" selected data-servico="combo" data-nome="Combo Delegado">Combo Delegado — R$ 60</option><option value="30" data-servico="barba" data-nome="Barba">Barba — R$ 30</option><option value="45" data-servico="pigmentacao" data-nome="Pigmentação">Pigmentação — R$ 45</option><option value="25" data-servico="infantil" data-nome="Corte Infantil">Corte Infantil — R$ 25</option><option value="40" data-servico="limpeza" data-nome="Limpeza de Pele">Limpeza de Pele — R$ 40</option><option value="55" data-servico="promocao" data-nome="Combo Fim de Ano">Combo Fim de Ano — R$ 55</option></select></div>
-        <div><label>Barbeiro (opcional)</label><select id="f_barber"><option>Primeiro disponível</option><option>O Delegado (Chefe)</option><option>Rafa Navalha</option><option>Diego Régua</option></select></div>
+        <div><label>Barbeiro (opcional)</label><select id="f_barber"><option>Primeiro disponível</option><option>O Delegado (Chefe)</option><option>Wilian</option><option>Eduardo (Dudu)</option></select></div>
         <div><label>Data *</label><input type="date" id="f_date" required></div>
         <div><label>Horário *</label><select id="f_time"><option>09:00</option><option>10:00</option><option>11:00</option><option>13:00</option><option>14:00</option><option selected>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option></select></div>
       </div>
@@ -288,8 +288,8 @@ footer{border-top:1px solid var(--line);text-align:center;padding:44px 20px;colo
   <p class="sec-sub reveal">Time pequeno de propósito: cada cadeira tem dono, cada cliente é chamado pelo nome.</p>
   <div class="team">
     <div class="person reveal"><div class="avatar">★</div><h3>O Delegado</h3><div class="role">Fundador · Chefe da cadeira</div><p>★★★★★ 5,0 · 14 anos de navalha<br>Degradê e social clássico impecáveis.</p></div>
-    <div class="person reveal"><div class="avatar">R</div><h3>Rafa Navalha</h3><div class="role">Barba &amp; Desenho</div><p>★★★★★ 4,9 · especialista em toalha quente<br>Freestyle limpo, simetria cirúrgica.</p></div>
-    <div class="person reveal"><div class="avatar">D</div><h3>Diego Régua</h3><div class="role">Fade &amp; Pigmentação</div><p>★★★★★ 4,9 · referência em platinado<br>Acabamento que aguenta o close da foto.</p></div>
+    <div class="person reveal"><div class="avatar">W</div><h3>Wilian</h3><div class="role">Barba &amp; Desenho</div><p>★★★★★ 4,9 · especialista em toalha quente<br>Freestyle limpo, simetria cirúrgica.</p></div>
+    <div class="person reveal"><div class="avatar">E</div><h3>Eduardo (Dudu)</h3><div class="role">Fade &amp; Pigmentação</div><p>★★★★★ 4,9 · referência em platinado<br>Acabamento que aguenta o close da foto.</p></div>
   </div>
 </section>
 

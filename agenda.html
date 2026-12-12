@@ -47,10 +47,12 @@ form.card{max-width:560px}
 <script>
 const PADRAO=[
  {id:'delegado',nome:'O Delegado',status:'livre',entrada:'09:00',almocoInicio:'12:00',almocoFim:'13:00',saida:'20:00'},
- {id:'rafa',nome:'Rafa Navalha',status:'livre',entrada:'09:00',almocoInicio:'12:30',almocoFim:'13:30',saida:'19:00'},
- {id:'diego',nome:'Diego Régua',status:'livre',entrada:'10:00',almocoInicio:'13:00',almocoFim:'14:00',saida:'20:00'}
+ {id:'wilian',nome:'Wilian',status:'livre',entrada:'09:00',almocoInicio:'12:30',almocoFim:'13:30',saida:'19:00'},
+ {id:'eduardo',nome:'Eduardo (Dudu)',status:'livre',entrada:'10:00',almocoInicio:'13:00',almocoFim:'14:00',saida:'20:00'}
 ];
 let estado=JSON.parse(localStorage.getItem('delegado-agenda')||'null')||{barbeiros:PADRAO,fila:[]};
+// nomes atualizados
+estado.barbeiros=PADRAO.map(p=>({...p,...(estado.barbeiros.find(b=>b.nome===p.nome)||{}),nome:p.nome,id:p.id}));
 const $=id=>document.getElementById(id);
 function salvar(){localStorage.setItem('delegado-agenda',JSON.stringify(estado));render();}
 function rotulo(s){return{livre:'🟢 Livre',ocupado:'🔴 Atendendo',almoco:'🟡 Almoço',folga:'⚪ Folga'}[s]||s;}
