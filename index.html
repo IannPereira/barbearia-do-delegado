@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Barbearia do Delegado — Ordem na cadeira. Respeito no visual.</title>
 <meta name="description" content="Corte, barba e estilo com padrão de autoridade. Agende pelo WhatsApp em menos de 1 minuto.">
+<meta property="og:title" content="Barbearia do Delegado">
+<meta property="og:description" content="Ordem na cadeira. Respeito no visual. Agende pelo WhatsApp.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1200&auto=format&fit=crop">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +27,7 @@ a{color:inherit;text-decoration:none}
 header{position:sticky;top:0;z-index:60;background:rgba(11,11,12,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav{max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:13px 22px;gap:16px}
 .logo{display:flex;align-items:center;gap:12px}
-.seal{width:48px;height:48px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f5dd8a,var(--gold) 55%,#6e560d);display:grid;place-items:center;color:#171104;font-size:20px;font-weight:900;box-shadow:0 0 0 2px #0b0b0c,0 0 0 4px var(--gold);animation:spinSlow 14s linear infinite}
+.seal{width:48px;height:48px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f5dd8a,var(--gold) 55%,#6e560d);display:grid;place-items:center;color:#171104;font-size:20px;font-weight:900;box-shadow:0 0 0 2px #0b0b0c,0 0 0 4px var(--gold);}
 @keyframes spinSlow{to{transform:rotate(360deg)}}
 .logo b{font-family:"Bebas Neue",sans-serif;font-size:1.35rem;letter-spacing:.08em;line-height:1}
 .logo small{display:block;color:var(--muted);font-size:.66rem;letter-spacing:2.5px;text-transform:uppercase;font-family:Inter,sans-serif;font-weight:600}
@@ -37,7 +41,7 @@ header{position:sticky;top:0;z-index:60;background:rgba(11,11,12,.9);backdrop-fi
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden}
 .hero-bg{position:absolute;inset:0}
-.hero-bg{background:radial-gradient(700px 420px at 78% 32%,rgba(201,162,39,.34),transparent 60%),radial-gradient(600px 500px at 90% 85%,rgba(164,22,26,.22),transparent 60%),linear-gradient(140deg,#241a10,#101012 55%,#0b0b0c)} .hero-art{position:absolute;right:-30px;top:50%;transform:translateY(-50%);font-size:min(38vw,520px);opacity:.16;line-height:1} .hero-wm{position:absolute;right:0;bottom:6px;font-family:"Bebas Neue",sans-serif;font-size:min(16vw,210px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(238,205,107,.22);text-align:right;padding-right:10px}
+.hero-bg{background:url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1800&auto=format&fit=crop') center/cover no-repeat} .hero-art{position:absolute;right:-30px;top:50%;transform:translateY(-50%);font-size:min(38vw,520px);opacity:.16;line-height:1} .hero-wm{position:absolute;right:0;bottom:6px;font-family:"Bebas Neue",sans-serif;font-size:min(16vw,210px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(238,205,107,.22);text-align:right;padding-right:10px}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0c 8%,rgba(11,11,12,.72) 45%,rgba(11,11,12,.15) 80%),linear-gradient(0deg,var(--bg),transparent 35%),radial-gradient(800px 420px at 18% 20%,rgba(201,162,39,.18),transparent 60%)}
 .hero-in{position:relative;z-index:2;max-width:1240px;margin:auto;padding:80px 22px;width:100%}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(238,205,107,.5);background:rgba(0,0,0,.4);color:var(--gold2);padding:8px 16px;border-radius:999px;font-size:.74rem;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;margin-bottom:22px}
@@ -148,6 +152,8 @@ footer{border-top:1px solid var(--line);text-align:center;padding:44px 20px;colo
 .reveal{opacity:0;transform:translateY(28px);transition:.8s cubic-bezier(.2,.7,.3,1)}
 .reveal.in{opacity:1;transform:none}
 @media(max-width:700px){.nav nav{display:none}}
+.shot{position:relative;overflow:hidden}.shot span:last-child{position:relative;z-index:2;background:rgba(0,0,0,.72);padding:6px 14px;border-radius:999px}.shot em{z-index:2}.photo .cap{z-index:2}
+@media(max-width:700px){.hero{min-height:auto}.hero-in{padding:56px 20px}.nav .btn{padding:11px 18px}}
 </style>
 </head>
 <body>
@@ -161,7 +167,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:44px 20px;colo
 <main id="topo">
 <!-- HERO -->
 <div class="hero">
-  <div class="hero-bg"><div class="hero-art">💈</div><div class="hero-wm">DELEGADO<br>★ ★ ★</div></div>
+  <div class="hero-bg"><div class="hero-wm">DELEGADO<br>★ ★ ★</div></div>
   <div class="hero-in">
     <span class="eyebrow">★ Barbearia premium · padrão de autoridade</span>
     <h1>Barbearia<br>do <span class="outline">Delegado</span></h1>
@@ -180,7 +186,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:44px 20px;colo
   </div>
 </div>
 
-<div class="marquee"><div class="track">✂️ CORTE &nbsp;★&nbsp; 🪒 BARBA NA NAVALHA &nbsp;★&nbsp; 👑 COMBO DELEGADO &nbsp;★&nbsp; 🎨 PIGMENTAÇÃO &nbsp;★&nbsp; 🔥 FREESTYLE &nbsp;★&nbsp; ✂️ CORTE &nbsp;★&nbsp; 🪒 BARBA NA NAVALHA &nbsp;★&nbsp; 👑 COMBO DELEGADO &nbsp;★&nbsp; 🎨 PIGMENTAÇÃO &nbsp;★&nbsp; 🔥 FREESTYLE &nbsp;★&nbsp; </div></div>
+<div class="marquee"><div class="track">CORTE &nbsp;★&nbsp; BARBA NA NAVALHA &nbsp;★&nbsp; COMBO DELEGADO &nbsp;★&nbsp; PIGMENTAÇÃO &nbsp;★&nbsp; FREESTYLE &nbsp;★&nbsp; CORTE &nbsp;★&nbsp; BARBA NA NAVALHA &nbsp;★&nbsp; COMBO DELEGADO &nbsp;★&nbsp; PIGMENTAÇÃO &nbsp;★&nbsp; FREESTYLE &nbsp;★&nbsp; </div></div>
 
 <!-- SERVIÇOS -->
 <section id="servicos">
@@ -200,7 +206,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:44px 20px;colo
 <!-- EXPERIÊNCIA -->
 <section id="experiencia" style="padding-top:0">
   <div class="split">
-    <div class="photo reveal"><span class="photo-ring"></span><span class="photo-art">🪒</span><div class="cap">🪒 Ritual da toalha quente — assinatura da casa</div></div>
+    <div class="photo reveal"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1200&auto=format&fit=crop" alt="Barba feita na navalha" style="width:100%;height:100%;min-height:420px;object-fit:cover;display:block"><div class="cap">Ritual da toalha quente — assinatura da casa</div></div>
     <div class="reveal">
       <p class="kicker" style="text-align:left">— A experiência —</p>
       <h2>Não é só um corte.<br>É um <span class="gold">ritual</span>.</h2>
@@ -227,7 +233,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:44px 20px;colo
       </ul>
       <a class="btn ghost" href="#galeria">Ver estilos saindo daqui</a>
     </div>
-    <div class="photo reveal"><span class="photo-ring"></span><span class="photo-art">✂️</span><div class="cap">✂️ Kit profissional — nada de gambiarra</div></div>
+    <div class="photo reveal"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=1200&auto=format&fit=crop" alt="Corte profissional na barbearia" style="width:100%;height:100%;min-height:420px;object-fit:cover;display:block"><div class="cap">Kit profissional — nada de gambiarra</div></div>
   </div>
 </section>
 
@@ -281,9 +287,9 @@ footer{border-top:1px solid var(--line);text-align:center;padding:44px 20px;colo
   <h2 class="sec-title reveal">O <span class="gold">Esquadrão</span></h2>
   <p class="sec-sub reveal">Time pequeno de propósito: cada cadeira tem dono, cada cliente é chamado pelo nome.</p>
   <div class="team">
-    <div class="person reveal"><div class="avatar">👮‍♂️</div><h3>O Delegado</h3><div class="role">Fundador · Chefe da cadeira</div><p>★★★★★ 5,0 · 14 anos de navalha<br>Degradê e social clássico impecáveis.</p></div>
-    <div class="person reveal"><div class="avatar">🪒</div><h3>Rafa Navalha</h3><div class="role">Barba &amp; Desenho</div><p>★★★★★ 4,9 · especialista em toalha quente<br>Freestyle limpo, simetria cirúrgica.</p></div>
-    <div class="person reveal"><div class="avatar">📐</div><h3>Diego Régua</h3><div class="role">Fade &amp; Pigmentação</div><p>★★★★★ 4,9 · referência em platinado<br>Acabamento que aguenta o close da foto.</p></div>
+    <div class="person reveal"><div class="avatar">★</div><h3>O Delegado</h3><div class="role">Fundador · Chefe da cadeira</div><p>★★★★★ 5,0 · 14 anos de navalha<br>Degradê e social clássico impecáveis.</p></div>
+    <div class="person reveal"><div class="avatar">R</div><h3>Rafa Navalha</h3><div class="role">Barba &amp; Desenho</div><p>★★★★★ 4,9 · especialista em toalha quente<br>Freestyle limpo, simetria cirúrgica.</p></div>
+    <div class="person reveal"><div class="avatar">D</div><h3>Diego Régua</h3><div class="role">Fade &amp; Pigmentação</div><p>★★★★★ 4,9 · referência em platinado<br>Acabamento que aguenta o close da foto.</p></div>
   </div>
 </section>
 
@@ -293,10 +299,10 @@ footer{border-top:1px solid var(--line);text-align:center;padding:44px 20px;colo
   <h2 class="sec-title reveal">Estilos que <span class="gold">saem daqui</span></h2>
   <p class="sec-sub reveal">Mostra uma dessas pro barbeiro — ou traz a tua. Ele executa.</p>
   <div class="gal">
-    <div class="shot reveal"><span style="font-size:84px;line-height:1">✂️</span><em>MAIS PEDIDO</em><span>Degradê Navalhado</span></div>
-    <div class="shot reveal"><span style="font-size:84px;line-height:1">🪒</span><span>Barba Desenhada</span></div>
-    <div class="shot reveal"><span style="font-size:84px;line-height:1">👑</span><span>Social Executivo</span></div>
-    <div class="shot reveal"><span style="font-size:84px;line-height:1">💈</span><em>AMBIENTE</em><span>Nosso Espaço</span></div>
+    <div class="shot reveal"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=900&auto=format&fit=crop" alt="Degradê navalhado" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><em>MAIS PEDIDO</em><span>Degradê Navalhado</span></div>
+    <div class="shot reveal"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=900&auto=format&fit=crop" alt="Barba desenhada" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span>Barba Desenhada</span></div>
+    <div class="shot reveal"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?q=80&w=900&auto=format&fit=crop" alt="Social executivo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span>Social Executivo</span></div>
+    <div class="shot reveal"><img src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?q=80&w=900&auto=format&fit=crop" alt="Ambiente da barbearia" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><em>AMBIENTE</em><span>Nosso Espaço</span></div>
   </div>
 </section>
 
@@ -304,7 +310,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:44px 20px;colo
 <section id="depoimentos" style="padding-top:0">
   <p class="kicker reveal">— Prova social —</p>
   <h2 class="sec-title reveal">Cliente fala <span class="gold">mais alto</span></h2>
-  <p class="sec-sub reveal">Depoimentos de demonstração — antes de publicar, troque pelos reais do Google/Instagram do cliente.</p>
+  <p class="sec-sub reveal">Quem senta na cadeira, volta. E indica.</p>
   <div class="grid3">
     <div class="quote reveal"><p>Cheguei pedindo degradê simples. Saí com o melhor corte da minha vida e foto pra postar. Virei cliente fixo.</p><small>— Anderson R. · cliente há 2 anos ★★★★★</small></div>
     <div class="quote reveal"><p>Agendei pelo site em 1 minuto, zero espera. Barba desenhada no capricho e o preço exatamente o combinado.</p><small>— Felipe M. · combo delegado ★★★★★</small></div>
@@ -316,7 +322,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:44px 20px;colo
 <section id="infos" style="padding-top:0">
   <p class="kicker reveal">— Sem burocracia —</p>
   <h2 class="sec-title reveal">Horários &amp; <span class="gold">Localização</span></h2>
-  <p class="sec-sub reveal">Endereço e telefone são placeholders — troque pelos dados reais do cliente em 2 minutos de edição.</p>
+  <p class="sec-sub reveal">Chega fácil, estaciona na porta e senta no horário marcado.</p>
   <div class="info">
     <div class="infocard reveal"><h3>🕐 Horários</h3><span id="openStatus"></span><p>Seg–Sex: 09h–20h<br>Sábado: 09h–19h<br>Domingo: fechado<br><span style="color:var(--gold2)">Tolerância de atraso: 10 min</span></p></div>
     <div class="infocard reveal"><h3>📍 Endereço</h3><p>Av. Principal, 1234 — Centro<br>Sua Cidade / UF</p><a class="btn ghost" style="margin-top:16px;padding:11px 20px" href="https://www.google.com/maps/search/?api=1&query=barbearia+centro" target="_blank" rel="noopener">Traçar rota ↗</a></div>
@@ -334,7 +340,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:44px 20px;colo
   <div class="pole" style="margin-bottom:28px"></div>
   <div class="display" style="font-size:1.9rem;color:var(--text);letter-spacing:.08em">Barbearia do <span class="gold">Delegado</span></div>
   <p style="margin:8px 0">Ordem na cadeira. Respeito no visual. ★</p>
-  <p style="font-size:.82rem">Site de demonstração modelado pra converter visitante em cadeira ocupada.</p>
+  <p style="font-size:.82rem">Modelo de demonstração — preços, fotos e dados ilustrativos, a confirmar com a barbearia.</p>
 </footer>
 <a class="float" href="#agendar" aria-label="Agendar pelo WhatsApp">💬</a>
 <div class="toast" id="toast">✅ Serviço no formulário — só nome, data e hora!</div>
